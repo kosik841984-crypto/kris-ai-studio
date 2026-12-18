@@ -24,7 +24,7 @@ jobs:
       - name: Przygotuj publiczny katalog strony
         run: |
           mkdir -p public/kosztorys-pwa
-          cp index.html public/
+          cp index.html sitemap.xml public/
           cp kosztorys-pwa/{index.html,manifest.json,sw.js,192.png,512.png} public/kosztorys-pwa/
       - uses: actions/upload-pages-artifact@v3
         with:
