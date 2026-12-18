@@ -118,63 +118,156 @@ td,th{padding:9px 2px;text-align:right;border-bottom:1px solid #b5cfc4}td:first-
 aside{margin:36px 0}aside a{display:block;border-top:1px solid #d6dfe5;padding:12px 0;color:#076951}
 @media print{nav,aside,button,.btn,footer{display:none!important}body{background:white}}"""
 slugs=list(pages)
-blocks=''
-for group,label in enumerate(groups):
-    blocks+=f'<section id="g{group}"><h2>{label}</h2><div class="grid">'
-    for n,(slug,(g,title,desc,content)) in enumerate(pages.items()):
-        if group!=g:continue
-        blocks+=f'<article><small>{["Oblicz","Przeczytaj","CSV + PDF","Podgląd"][g]} ↗</small><h3><a href="./{slug}/">{title}</a></h3><p>{desc}</p></article>'
-        related=[slugs[n%3+3*j] for j in range(3)] if g!=3 else ['kosztorys-remontu','wycena-malowania']
-        links=''.join(f'<a href="../{s}/">{pages[s][1]} →</a>' for s in related if s!=slug)
-        dest=out/slug
-        dest.mkdir(exist_ok=True)
-        url=base+slug+'/'
-        meta=json.dumps({'@context':'https://schema.org','@type':'Article' if g==1 else 'WebPage','name':title,'headline':title,'url':url,'description':desc,'inLanguage':'pl-PL','author':{'@type':'Organization','name':'Kris AI Studio'}},ensure_ascii=False)
-        (dest/'index.html').write_text(f'''<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | Kris AI Studio</title><link rel="canonical" href="{url}">
-<meta name="description" content="{escape(desc)}"><meta property="og:title" content="{title}">
-<meta property="og:url" content="{url}"><script type="application/ld+json">{meta}</script><style>{style}{extra}</style></head>
-<body><nav><a class="logo" href="../"><b>K</b>Kris AI Studio</a><a href="../kosztorys-pwa/">Kosztorys online ↗</a></nav>
-<main><a href="../#g{g}"><small>← {label}</small></a><h1>{title}</h1><p>{desc}</p>{content}
-<aside><h2>Przyda Ci się również</h2>{links}<a href="../kosztorys-pwa/">Przygotuj własną wycenę →</a></aside></main>
-<footer>© Kris AI Studio <a href="../">Strona główna</a></footer></body></html>''',encoding='utf8')
-    blocks+='</div></section>'
-home=home.replace('<section id="katalog">',blocks+'<section id="katalog">')
-home=home.replace('Mniej papierologii.<br><em>Więcej czasu.</em>','Policz koszt<br><em>remontu.</em>').replace('href="#katalog">Zobacz produkty ↓','href="#g0">Kalkulatory ↓</a> <a class="btn" href="#katalog">Katalog')
-home=home.replace('</header>','''</header><div class="line" style="padding-top:18px"><a href="#g1">Poradniki</a><a href="#g2">Kosztorysy do pobrania</a><a href="#g3">Produkty</a></div>''')
-home=home.replace('Kris AI Studio – kosztorys budowlany, prompty AI i checklisty','Kris AI Studio – kalkulatory budowlane i kosztorysy remontu')
-home=home.replace('Kris AI Studio udostępnia bezpłatny kosztorys budowlany na telefon. Poznaj też przykładowy katalog promptów AI, arkuszy wycen i list odbioru remontu.','Policz zużycie farby, płytek i paneli. Pobierz przykładowe kosztorysy remontu w CSV lub PDF i przygotuj własną wycenę na telefonie.')
-assert home.count('id="g0"')==1 and '#g0">Kalkulatory' in home
-(out/'index.html').write_text(home,encoding='utf8')
-urls=[base,base+'kosztorys-pwa/']+[base+s+'/' for s in slugs]
-root=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-for url in urls:
-    html=(out/url[len(base):]/'index.html').read_text(encoding='utf8')
-    assert f'rel="canonical" href="{url}"' in html
-    ET.SubElement(ET.SubElement(root,'url'),'loc').text=url
-ET.indent(root)
-ET.ElementTree(root).write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
-(out/'sitemap.txt').write_text('\n'.join(urls)+'\n',encoding='utf8')
-print(len(urls),'adresów')
 
-# Osobne raporty pokrycia w Search Console, bez zmiany dotychczasowych URL.
-namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
-index = ET.Element("sitemapindex", xmlns=namespace)
-listed = []
-for number, key in enumerate(("narzedzia","poradniki","wyceny","katalog")):
-    subset = urls[:2] if number == 0 else []
-    subset.extend(base + slug + "/" for slug, value in pages.items() if value[0] == number)
-    if not subset:
-        continue
-    part = ET.Element("urlset", xmlns=namespace)
-    for address in subset:
-        ET.SubElement(ET.SubElement(part,"url"),"loc").text = address
-    listed.extend(subset)
-    filename = "mapa-" + key + ".xml"
-    ET.indent(part)
-    ET.ElementTree(part).write(out/filename, encoding="utf-8", xml_declaration=True)
-    ET.SubElement(ET.SubElement(index,"sitemap"),"loc").text = base + filename
-assert sorted(listed) == sorted(urls) and len(set(listed)) == len(urls)
+# Dwie witryny w jednym artefakcie GitHub Pages.
+sites = {'remontiq':'RemontIQ','kodoplot':'KodoPlot'}
+logos = {
+'remontiq': '''<rect width="100" height="100" rx="23" fill="#103f39"/><path d="M14 48 50 17 86 48" stroke="#fdba58" stroke-width="9" stroke-linejoin="round" fill="none"/><path d="M27 47V78H76" stroke="white" stroke-width="9" fill="none"/><path d="M43 69v8m13-14v14m13-8v8" stroke="#fff" stroke-width="4"/><circle cx="65" cy="48" r="6" fill="#fdba58"/>''',
+'kodoplot': '''<rect width="100" height="100" rx="23" fill="#25164c"/><path d="M25 21v58M70 21 41 50l29 29" stroke="#ae96ff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M25 50h48" stroke="#60efd5" stroke-width="7"/><circle cx="75" cy="50" r="10" fill="#60efd5"/>'''}
+for key,brand in sites.items():
+    folder=out/key
+    folder.mkdir(exist_ok=True)
+    (folder/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>{brand}</title>{logos[key]}</svg>',encoding='utf8')
+    shutil.copyfile(out/'googled4f2b46f15ac5b2a.html',folder/'googled4f2b46f15ac5b2a.html')
+
+def write(folder,html):
+    folder.mkdir(exist_ok=True,parents=True)
+    (folder/'index.html').write_text(html,encoding='utf8')
+
+def redirect(folder,path):
+    target=base+path
+    write(folder,f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Nowy adres</title>
+<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0;url={target}"></head>
+<body><a href="{target}">Przejdź do nowego adresu</a></body></html>''')
+
+def sitemap(dest,items):
+    assert len(items)==len(set(items))
+    tree=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for address in items:
+        html=(out/address[len(base):]/'index.html').read_text(encoding='utf8')
+        assert f'rel="canonical" href="{address}"' in html
+        ET.SubElement(ET.SubElement(tree,'url'),'loc').text=address
+    ET.indent(tree)
+    ET.ElementTree(tree).write(dest,encoding='utf-8',xml_declaration=True)
+
+theme='''
+.logo{display:flex;align-items:center;gap:10px;font-size:23px}
+.logo img{width:42px;height:42px}nav{gap:10px}nav a:nth-child(2){order:0}
+header{margin-top:5px}header h1{font-size:clamp(34px,4.7vw,62px)}
+header p{font-size:17px}header .btn{margin:4px 5px 4px 0}
+.grid article{padding:24px;position:relative}article h3{margin-bottom:4px;font-size:22px}
+article p{margin-bottom:2px}.jump:after{content:"";position:absolute;inset:0}
+article:has(.jump):hover{border-color:currentColor}section{scroll-margin:20px}
+@media(min-width:850px){.trio{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){nav a:nth-child(2){order:3}section{margin:32px 0}h2{font-size:26px}}
+'''
+colors={
+'remontiq':'''body{background:#fcfbf6;color:#103f39}header{background:#103f39;color:white}header p{color:#d5e8df}header small,header em{color:#fdba58}header .primary{background:#fdba58;color:#103f39}article{border-color:#e5e3d8}''',
+'kodoplot':'''body{background:#f8f7ff;color:#25164c}header{background:#25164c;color:white}header p{color:#e2dafa}header small,header em{color:#60efd5}header .primary{background:#60efd5;color:#25164c}.active,.primary,.dark{background:#5236a5}small,aside a{color:#5236a5}.line.trust span:before{color:#5236a5}'''}
+
+def head(key,path,title,desc,kind='WebPage',detail=False):
+    brand=sites[key]
+    url=base+key+'/'+path
+    icon=('../' if detail else './')+'logo.svg'
+    info={'@context':'https://schema.org','@type':kind,'name':title,'headline':title,'inLanguage':'pl-PL','url':url,'description':desc,'publisher':{'@type':'Organization','name':brand,'logo':base+key+'/logo.svg'}}
+    return f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><link rel="icon" href="{icon}"><link rel="canonical" href="{url}">
+<meta name="description" content="{escape(desc)}"><meta property="og:site_name" content="{brand}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}">
+<script type="application/ld+json">{json.dumps(info,ensure_ascii=False)}</script>
+<style>{style}{theme}{extra if detail else ''}{colors[key]}</style></head><body>'''
+
+def nav(key,detail=False):
+    prefix='../' if detail else './'
+    controls='<a class="btn primary" href="'+prefix+'kosztorys-pwa/">Otwórz kosztorys ↗</a>' if key=='remontiq' else '<a href="'+prefix+'#uslugi">Usługi</a><a href="'+prefix+'#katalog">Katalog</a>'
+    if key=='kodoplot' and not detail:controls+='<button class="dark" id="basket">Koszyk · <span id="count">0</span></button>'
+    return f'<nav><a class="logo" href="{prefix}"><img width="42" height="42" alt="" src="{prefix}logo.svg">{sites[key]}</a>{controls}</nav>'
+
+blocks=['']*4
+paths={k:[base+k+'/'] for k in sites}
+for n,(slug,(g,title,desc,content)) in enumerate(pages.items()):
+    key='kodoplot' if g==3 else 'remontiq'
+    brand=sites[key]
+    dest=out/key/slug
+    paths[key].append(base+key+'/'+slug+'/')
+    blocks[g]+=f'<article><small>{["Oblicz","Przeczytaj","CSV + PDF","Zobacz przykład"][g]} ↗</small><h3><a class="jump" href="./{slug}/">{title}</a></h3><p>{desc}</p></article>'
+    related=[slugs[n%3+3*j] for j in range(3)] if g!=3 else slugs[9:]
+    links=''.join(f'<a href="../{s}/">{pages[s][1]} →</a>' for s in related if s!=slug)
+    if g!=3:links+='<a href="../kosztorys-pwa/">Przygotuj własną wycenę →</a>'
+    if g==2:
+        dest.mkdir(exist_ok=True)
+        shutil.copyfile(out/slug/'kosztorys.csv',dest/'kosztorys.csv')
+    write(dest,head(key,slug+'/',title+' | '+brand,desc,'Article' if g==1 else 'WebPage',True)+nav(key,True)+f'''
+<main><a href="../#g{g}"><small>← {groups[g]}</small></a><h1>{title}</h1><p>{desc}</p>{content}
+<aside><h2>Przyda Ci się również</h2>{links}</aside></main><footer>© {brand}<a href="../">Strona główna</a></footer></body></html>''')
+    redirect(out/slug,key+'/'+slug+'/')
+
+def section(g):
+    return f'<section id="g{g}"><h2>{groups[g]}</h2><div class="grid trio">{blocks[g]}</div></section>'
+
+hero='''<main><header><div><small>Dom • remont • wycena</small><h1>Policz, zanim<br><em>zaczniesz remont.</em></h1>
+<p>Sprawdź, ile materiałów kupić i ile zapłacisz za prace. Przygotuj kosztorys na telefonie, również bez internetu.</p>
+<a class="btn primary" href="#g0">Wybierz kalkulator ↓</a><a class="btn" href="#g2" style="color:#103f39">Przykłady wycen</a></div>
+<svg viewBox="0 0 420 300" aria-hidden="true"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#7cd4ae" opacity=".22"/></pattern></defs>
+<rect width="420" height="300" fill="url(#grid)"/><g transform="translate(56 45)">
+<path d="M0 0H305V203H0Z" fill="#214f46" stroke="#fff6dc" stroke-width="8"/>
+<path d="M183 0V70M183 113V203M183 85H305M0 147H55M100 147H183" stroke="#fff6dc" stroke-width="6"/>
+<path d="M5 -17H301M0 -23v12M305 -23v12M-19 0v203M-25 0h12M-25 203h12" fill="none" stroke="#fdba58" stroke-width="2"/>
+<path d="M58 147v-42a42 42 0 0 1 42 42M183 70h-43a43 43 0 0 0 43 43" fill="none" stroke="#fdba58"/>
+<g fill="#fff6dc" font-family="system-ui" text-anchor="middle" font-size="14"><text x="152" y="-25">5,00 m</text><text x="84" y="65" font-size="24">20 m²</text><text x="246" y="49">7 m²</text></g>
+<g transform="translate(126 205) rotate(-23)"><rect width="212" height="36" rx="4" fill="#fdba58"/><path stroke="#103f39" stroke-width="2" d="M12 0v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18"/></g></g></svg></header>
+<div class="line trust"><a href="#g0">Kalkulatory</a><a href="#g1">Poradniki</a><a href="#g2">Wyceny CSV i PDF</a></div>'''
+write(out/'remontiq',head('remontiq','','RemontIQ – kalkulatory budowlane i kosztorysy remontu','Policz zużycie farby, płytek i paneli. Pobierz przykładowe kosztorysy i przygotuj bezpłatną ofertę PDF.')+nav('remontiq')+hero+''.join(section(g) for g in range(3))+'''</main><footer>© RemontIQ <a href="./kosztorys-pwa/">Kosztorys na telefon ↗</a></footer></body></html>''')
+
+studio='''<main><header><div><small>Studio cyfrowe • Python i AI</small><h1>Powtarzasz to<br><em>co tydzień?</em></h1>
+<p>Tworzymy skrypty, które porządkują dane i zamieniają arkusze w gotowe raporty. Zobacz, jak może wyglądać Twój proces.</p>
+<a class="btn primary" href="#uslugi">Poznaj usługi ↓</a></div>
+<svg viewBox="0 0 420 300" aria-hidden="true"><g fill="none" stroke="#ad95ff" stroke-width="2">
+<rect x="28" y="30" width="246" height="178" rx="18" fill="#352266"/><path d="M28 66H274M54 95h106M54 118h63M54 141h94M54 164h49" stroke-width="5"/>
+<circle cx="49" cy="49" r="4" fill="#ad95ff"/><circle cx="66" cy="49" r="4"/><circle cx="83" cy="49" r="4"/>
+<rect x="178" y="102" width="211" height="166" rx="16" fill="#f3efff"/>
+<path d="M202 128h88m-88 12h52" stroke="#5133a9" stroke-width="5"/>
+<path stroke="#ad95ff" stroke-width="19" d="M218 243v-38M251 243v-54M284 243v-33M317 243v-72M350 243v-88"/>
+<path d="M120 239H80V188" stroke="#60efd5" stroke-width="4"/><path d="M284 59h60v24" stroke="#60efd5" stroke-width="4"/></g>
+<circle cx="120" cy="239" r="7" fill="#60efd5"/><path d="M333 80h22l-11 13z" fill="#60efd5"/></svg></header>
+<section id="uslugi"><h2>Co możemy przygotować?</h2><div class="grid trio">
+<article><small>01 / Automatyzacja</small><h3>Skrypty w Pythonie</h3><p>Łączenie plików CSV, wykrywanie powtórzeń i porządkowanie nazw. Wynik może zawierać osobną listę rekordów do sprawdzenia.</p></article>
+<article><small>02 / Dane</small><h3>Arkusze i raporty PDF</h3><p>Zestawienie sprzedaży, porównanie okresów i podsumowanie kosztów w formie arkusza lub raportu do wydruku.</p></article>
+<article><small>03 / Grafika i AI</small><h3>Materiały do publikacji</h3><p>Seria grafik do mediów społecznościowych i szablony poleceń AI dopasowane do opisu usługi.</p></article></div></section>'''
+catalog=home[home.index('<section id="katalog">'):]
+catalog=catalog.replace('Kris AI Studio','KodoPlot').replace('KRIS AI','KODOPLOT')
+catalog=catalog.replace('<a href="./kosztorys-pwa/">Bezpłatna aplikacja</a>','<a href="../remontiq/kosztorys-pwa/">Aplikacja RemontIQ</a>')
+catalog=re.sub('<footer>.*?</footer>','<footer>© KodoPlot · Wersja demonstracyjna <a href="https://useme.com/pl/roles/contractor/kris-ai-studio,740108/">Portfolio na Useme ↗</a></footer>',catalog)
+write(out/'kodoplot',head('kodoplot','','KodoPlot – automatyzacja w Pythonie, analiza danych i grafika','Poznaj przykłady automatyzacji pracy, raporty PDF, narzędzia AI i katalog demonstracyjny produktów cyfrowych.')+nav('kodoplot')+studio+section(3)+catalog)
+
+app=out/'remontiq'/'kosztorys-pwa'
+app.mkdir(exist_ok=True)
+paths['remontiq'].append(base+'remontiq/kosztorys-pwa/')
+for folder in [out/'kosztorys-pwa',app]:
+    for filename in ['manifest.json','sw.js','index.html','192.png','512.png']:
+        src=Path('kosztorys-pwa')/filename
+        if filename.endswith('png'):
+            shutil.copyfile(src,folder/filename)
+            continue
+        text=src.read_text(encoding='utf8').replace('Kris AI Studio','RemontIQ').replace(base+'kosztorys-pwa/',base+'remontiq/kosztorys-pwa/').replace("version=prefix+'2'","version=prefix+'3'")
+        if folder!=app:
+            text=text.replace('href="../">← RemontIQ','href="../remontiq/">← RemontIQ')
+        (folder/filename).write_text(text,encoding='utf8')
+
+# Zachowaj dawny adres jako wybór obu projektów.
+write(out,'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RemontIQ i KodoPlot – wybierz stronę</title><link rel="canonical" href="'''+base+'''"><style>'''+style+theme+'''</style></head>
+<body><main><section><small>Kris AI Studio</small><h1>Wybierz stronę</h1><div class="grid">
+<article><a class="logo jump" href="./remontiq/"><img src="./remontiq/logo.svg" alt="">RemontIQ</a><p>Kalkulatory budowlane, poradniki i kosztorysy.</p></article>
+<article><a class="logo jump" href="./kodoplot/"><img src="./kodoplot/logo.svg" alt="">KodoPlot</a><p>Automatyzacja, dane i produkty cyfrowe.</p></article></div></section></main></body></html>''')
+urls=[base]
+index=ET.Element('sitemapindex',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+for key,items in paths.items():
+    urls.extend(items)
+    sitemap(out/key/'sitemap.xml',items)
+    ET.SubElement(ET.SubElement(index,'sitemap'),'loc').text=base+key+'/sitemap.xml'
 ET.indent(index)
-ET.ElementTree(index).write(out/"sitemap-index.xml", encoding="utf-8", xml_declaration=True)
+ET.ElementTree(index).write(out/'sitemap-index.xml',encoding='utf-8',xml_declaration=True)
+sitemap(out/'sitemap.xml',urls)
+(out/'sitemap.txt').write_text('\n'.join(urls)+'\n',encoding='utf8')
+print({k:len(v) for k,v in paths.items()})
