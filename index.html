@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kris AI Studio — Sklep cyfrowy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#10243f;background:#fafbfc;font:16px/1.5 system-ui,sans-serif}main,nav,footer{width:min(1160px,92%);margin:auto}nav,header,.line,footer,.filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:21px 0}.logo{font-size:20px;letter-spacing:-.8px;font-weight:850}.logo b{background:#08775e;color:white;padding:5px 10px;border-radius:10px;margin-right:6px}a{color:inherit;text-decoration:none;font-weight:650}a:hover{text-decoration:underline}button,.btn,input{font:inherit;border:1px solid #d6dfe5;border-radius:12px;padding:11px 16px;background:white;color:inherit}button,.btn{cursor:pointer;font-size:14px;font-weight:650}button:hover,.btn:hover{border-color:#008568}.primary,.active{background:#076951;color:white;border-color:transparent}.dark{background:#10243f;color:white}nav a:nth-child(2){order:3}header{background:linear-gradient(112deg,#eef5f3,#d6f4e9);padding:6%;border-radius:26px;overflow:hidden}small{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#076951;text-transform:uppercase}h1,h2,h3{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(36px,5vw,63px);margin:18px 0}em{color:#07765b;font-style:normal}p{color:#506077}header p{max-width:440px;margin-bottom:28px}.btn{display:inline-block}svg{width:100%;max-width:420px;margin:auto}.trust{padding:22px 0;border-bottom:1px solid #dde4ea;font-size:14px;font-weight:600}.trust span:before{content:'✓  ';color:#078463}section{margin:52px 0}h2{font-size:32px}.filters{justify-content:flex-start;gap:6px;margin:12px 0 24px}.filters button{padding:8px 13px;border-radius:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:16px}article,details{background:white;border:1px solid #dfe6ed;border-radius:18px;padding:18px}article{display:flex;flex-direction:column}article h3{flex:1;font-size:20px;margin:14px 0 25px}.cover{height:150px;display:grid;place-items:center;margin:-9px -9px 16px;border:0;background:var(--bg);overflow:hidden}.book{display:block;width:101px;height:128px;background:var(--ink);color:white;transform:rotate(-9deg) translateY(8px);border-left:6px solid #ffffff36;box-shadow:3px 2px white,5px 4px var(--ink),0 12px 20px #10243f42;text-align:left;padding:9px;font-size:10px;letter-spacing:1px}.book b{display:block;font: bold 44px/1.65 Georgia}.price{font-size:21px}details{margin:8px 0}summary{cursor:pointer;font-weight:650}footer{border-top:1px solid #dde4ea;font-size:13px}dialog{border:none;border-radius:20px;width:min(94%,450px);color:inherit;padding:26px}dialog::backdrop{background:#07183180}dialog.drawer{margin:0 0 0 auto;min-height:100dvh;border-radius:0}.row{padding:18px 0;border-bottom:1px solid #ddd}.row button{margin-left:12px}input{max-width:100%}
+@media(min-width:760px){header>div{width:51%}svg{width:46%}nav a:nth-child(2){order:0;margin-left:auto;margin-right:20px}}
+</style>
+<nav><a class="logo" href="#"><b>K</b>Kris AI Studio</a><a href="./kosztorys-pwa/">Kosztorys online ↗</a><button class="dark" id="basket">Koszyk · <span id="count">0</span></button></nav>
+<main><header><div><small>Sklep cyfrowy · wersja demo</small><h1>Mniej papierologii.<br><em>Więcej czasu.</em></h1><p>Gotowe prompty, arkusze i listy kontrolne dla firm usługowych. Od pierwszej wyceny po odbiór prac.</p><a class="btn primary" href="#katalog">Zobacz produkty ↓</a></div>
+<svg viewBox="0 0 420 300" aria-hidden="true">
+<defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#08775e" opacity=".22"/></pattern></defs>
+<circle cx="225" cy="150" r="150" fill="url(#dots)"/>
+<g transform="rotate(10 280 150)"><rect x="174" y="29" width="183" height="240" rx="9" fill="#088168"/><path stroke="#acf5dc" stroke-width="6" d="M206 65h104M206 85h60M206 110h120M206 130h120M206 150h120"/></g>
+<g transform="rotate(-10 150 150)"><rect x="51" y="23" width="188" height="249" rx="8" fill="#10243f"/><path stroke="#ffffff33" d="M64 26v243"/><text x="81" y="61" fill="white" font-size="12">KRIS AI STUDIO</text><text x="79" y="121" fill="white" font-size="40" font-weight="800">START</text><path fill="none" stroke="#61ebbf" stroke-width="3" d="M89 237l58-85 58 85zM104 237l58-85 58 85zM74 237l58-85 58 85z"/></g>
+<rect x="204" y="136" width="185" height="128" rx="14" fill="white"/><text x="222" y="164" fill="#10243f" font-size="13" font-weight="700">Wycena PRO</text><path stroke="#9cdcca" stroke-width="17" d="M233 243v-28M264 243v-46M295 243v-33M326 243v-51"/><path stroke="#08775e" stroke-width="17" d="M357 243v-67"/></svg></header>
+<div class="line trust"><span>Pliki cyfrowe</span><span>Materiały po polsku</span><span>Jednorazowy zakup</span></div>
+<section id="katalog"><div class="line"><h2>Produkty</h2><input type="search" id="query" placeholder="Szukaj produktów…" aria-label="Szukaj produktów"></div><div class="filters" id="filters"></div><div class="grid" id="list" aria-live="polite"></div></section>
+<section><h2>Jak to działa?</h2><div class="grid"><article><small>01 / Wybór</small><h3>Sprawdź zawartość</h3>Kliknij okładkę i sprawdź format pliku.</article><article><small>02 / Koszyk</small><h3>Dodaj produkty</h3>Porównaj sumę z ceną pakietu START.</article><article><small>03 / Płatność</small><h3>Przejdź do operatora</h3>Każdy produkt rozliczysz osobno po uruchomieniu sprzedaży.</article></div></section>
+<section><h2>FAQ</h2><details><summary>Czy mogę już kupić produkty?</summary><p>Sprzedaż ruszy po podłączeniu płatności i publikacji warunków zakupu. Koszyk możesz wypróbować już teraz.</p></details><details><summary>Czym różni się aplikacja od arkusza?</summary><p><a href="./kosztorys-pwa/">Bezpłatna aplikacja</a> działa w przeglądarce i zapisuje kosztorys na urządzeniu. Produkt PRO to osobny arkusz kalkulacyjny.</p></details><details><summary>Ile oszczędzam z pakietem?</summary><p>68 zł względem zakupu wszystkich trzech produktów osobno.</p></details></section></main>
+<footer>© Kris AI Studio <span>Regulamin · w przygotowaniu</span><span>Polityka prywatności · w przygotowaniu</span><span>E-mail · wkrótce</span></footer>
+<dialog id="modal"><div class="line"><strong id="heading"></strong><button id="closeBtn" aria-label="Zamknij">✕</button></div><div id="bodyBox"></div></dialog>
+<script>
+const products = [
+{name:"Paczka 10 Gotowych Promptów AI dla Biznesu i Usług",category:"Prompty AI",format:"PDF",price:59,paymentUrl:"#LINK-DO-PLATNOSCI-PROMPTY",desc:"10 poleceń do pracy z AI przy tworzeniu treści i obsłudze klientów."},
+{name:"Kalkulator Wyceny i Kosztorysu PRO",category:"Kalkulatory",format:"XLSX / Google Sheets",price:119,paymentUrl:"#LINK-DO-PLATNOSCI-KALKULATOR",desc:"Arkusz do zestawienia kosztów materiałów i robocizny oraz przygotowania wyceny."},
+{name:"Check-lista Odbioru Prac i Remontu",category:"Check-listy",format:"PDF",price:39,paymentUrl:"#LINK-DO-PLATNOSCI-CHECKLISTA",desc:"Lista rzeczy do sprawdzenia przed zakończeniem remontu."},
+{name:"Pakiet START (Prompty + Kalkulator + Check-lista)",category:"Pakiety",format:"ZIP",price:149,paymentUrl:"#LINK-DO-PLATNOSCI-PAKIET",desc:"Komplet trzech produktów w jednym archiwum. Oszczędzasz 68 zł."}
+];
+const $=id=>document.getElementById(id), modal=$('modal'),box=$('bodyBox'),cart=new Set();
+let category='Wszystkie';
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
+function render(){
+ $('count').textContent=cart.size;
+ $('filters').innerHTML=['Wszystkie',...new Set(products.map(p=>p.category))].map(c=>'<button aria-pressed="'+(c===category)+'" class="'+(c===category?'active':'')+'">'+c+'</button>').join('');
+ $('list').innerHTML=products.map((p,i)=>{
+ if(category!=='Wszystkie'&&category!==p.category||!normalize([p.name,p.category,p.format].join(' ')).includes(normalize($('query').value.trim())))return '';
+ return '<article><button aria-label="Podgląd: '+p.name+'" class="cover" data-preview="'+i+'" style="--bg:'+['#dae8fa','#d3f4e7','#f9ead8','#e4e0fa'][i]+';--ink:'+['#214577','#076951','#924329','#39336d'][i]+'"><span class="book">KRIS AI<b>'+['✦','∑','✓','✧'][i]+'</b>'+['PROMPTY','WYCENA','ODBIÓR','START'][i]+'</span></button><small>'+p.format+'</small><h3>'+p.name+'</h3><div class="line"><strong class="price">'+p.price+' zł</strong>'+add(i)+'</div></article>'
+ }).join('')||'Brak wyników. Zmień filtr lub wyszukiwane słowo.';
+}
+function add(i){return '<button class="primary" data-add="'+i+'">'+(cart.has(i)?'W koszyku':'Do koszyka +')+'</button>'}
+function show(title,html,drawer=false){
+ modal.classList.toggle('drawer',drawer);$('heading').textContent=title;box.innerHTML=html;if(!modal.open)modal.showModal()
+}
+function basket(pay=false){
+ let total=0,rows='';
+ for(const i of cart){
+ const p=products[i];total+=p.price;
+ rows+='<div class="row">'+p.name+'<p>'+p.price+' zł</p></div>';
+ if(!pay)rows+='<button data-remove="'+i+'">Usuń</button>';
+ else if(!location.hostname.endsWith(".github.io")&&/^https:\/\//i.test(p.paymentUrl)){
+ const a=document.createElement('a');a.href=p.paymentUrl;a.textContent='Zapłać u operatora ↗';a.className='btn primary';rows+=a.outerHTML
+ }else rows+='<p>Płatność jeszcze niedostępna.</p>'
+ }
+ show(pay?'Płatność za każdy produkt':'Twój koszyk',cart.size?rows+'<h3>Razem '+total+' zł</h3>'+(pay?'<button id="back">Wróć do koszyka</button>':'<button class="primary" id="pay">Przejdź do płatności</button>'):'<p>Koszyk jest pusty.</p>',!pay)
+}
+$('query').oninput=render;
+document.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(b.parentNode===$('filters')){category=b.textContent;render()}
+ if('preview'in d){const p=products[d.preview];show('Podgląd produktu','<h2>'+p.name+'</h2><p>'+p.desc+'</p><p>'+p.format+' · '+p.price+' zł</p>'+add(+d.preview))}
+ if('add'in d){cart.add(+d.add);render();basket()}
+ if('remove'in d){cart.delete(+d.remove);render();basket()}
+ if(['basket','pay','back'].includes(b.id))basket(b.id==='pay');
+ if(b.id==='closeBtn')modal.close()
+};
+render()
+</script></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243f">
+<title>Kosztorys | Kris AI Studio</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="192.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4%;font:16px/1.5 system-ui;color:#10243f;background:#f1f6f7;overflow-wrap:anywhere}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#076951;font-weight:bold}article,section{padding:18px;border-radius:16px;background:white;margin:15px 0;border:1px solid #dfe7ea;break-inside:avoid}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label,small{font-size:13px;font-weight:600}input,select,button{font:inherit;font-size:16px;padding:11px;border:1px solid #cbd9df;border-radius:9px;color:inherit;background:white;width:100%;margin:5px 0}button{width:auto;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}.green{background:#08775e;color:white;border:0}aside{background:#10243f;color:white;border-radius:16px;padding:20px;margin:18px 0}h1,h2{letter-spacing:-.04em;margin:12px 0}h2{font-size:21px}aside h2{color:#89efd0}input:invalid{border-color:#b53225}#offer{display:none}.client #editor{display:none}.client #offer{display:block}#offer p{border-bottom:1px solid #ddd;padding:12px 0;white-space:pre-line;break-inside:avoid}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{body{background:white;padding:0}#editor,button{display:none!important}#offer{display:block}}
+</style>
+<main id="editor"><header><a href="../">← Kris AI Studio</a><button hidden id="install">Zainstaluj</button><small id="network"></small></header>
+<h1>Kosztorys budowlany</h1><label>Projekt / klient<input id="project" maxlength="160" placeholder="np. Remont łazienki"></label>
+<div id="items"></div><button id="add">＋ Dodaj pozycję</button>
+<section><h2>Parametry wyceny</h2><div class="grid"><label>Narzut %<input id="markup" value="10" inputmode="decimal"></label><label>Rezerwa %<input id="reserve" value="5" inputmode="decimal"></label><label>VAT %<input id="vat" value="23" inputmode="decimal"></label></div><small>Narzut i rezerwa liczone osobno od kosztów netto. Ustaw właściwą stawkę VAT.</small></section>
+<aside id="summary" aria-live="polite"></aside>
+<div class="bar"><button id="csv">Eksport CSV · wewnętrzny</button><button class="green" id="preview">Oferta dla klienta →</button></div><p id="saved"></p></main>
+<div id="offer"><button id="edit">← Edycja</button> <button class="green" id="print">Drukuj / PDF</button><div id="paper"></div></div>
+<template id="row"><article><label>Zakres prac<input maxlength="240" placeholder="np. Malowanie ścian"></label><div class="grid">
+<label>Ilość<input inputmode="decimal"></label><label>Jednostka<select><option>m²</option><option>mb</option><option>m³</option><option>szt.</option><option>kpl.</option></select></label>
+<label>Materiał netto / jedn.<input inputmode="decimal"></label><label>Robocizna netto / jedn.<input inputmode="decimal"></label></div><div class="bar"><strong></strong><button>Usuń</button></div></article></template>
+<script>
+const $=id=>document.getElementById(id),key='kris-studio-estimate-v1',fields=['project','markup','reserve','vat'];
+const amount=c=>(c/100).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+function append(values=['','1','m²','0','0']){
+ const r=$('row').content.firstElementChild.cloneNode(true);
+ r.querySelectorAll('input,select').forEach((el,i)=>el.value=values[i]);
+ r.querySelector('button').onclick=()=>{r.remove();if(!$('items').children.length)append();update()};
+ $('items').append(r)
+}
+let data;
+try{data=JSON.parse(localStorage.getItem(key))}catch{}
+if(data&&Array.isArray(data.rows)&&data.rows.length&&data.rows.every(r=>Array.isArray(r)&&r.length===5)){
+ fields.forEach(id=>$(id).value=data[id]??$(id).value);data.rows.forEach(append)
+}else append();
+function number(el,digits=2,max=1000000,positive=false){
+ const v=el.value.trim().replace(',','.'),n=Number(v);
+ const ok=/^\d+(\.\d+)?$/.test(v)&&(v.split('.')[1]||'').length<=digits&&n<=max&&(!positive||n>0);
+ el.setCustomValidity(ok?'':'Sprawdź zakres i liczbę cyfr po przecinku');
+ return ok?Math.round(n*10**digits):NaN
+}
+const round=(a,b,d)=>Number((BigInt(a)*BigInt(b)+BigInt(d/2))/BigInt(d));
+const dec=c=>(c/100).toFixed(2).replace('.',',');
+function update(){
+ const state={rows:[]};fields.forEach(id=>state[id]=$(id).value);
+ let mat=0,lab=0,valid=true;
+ const lines=[],table=[['Prace','Ilość','J.m.','Materiał / jedn.','Robocizna / jedn.','Materiał netto','Robocizna netto']];
+ for(const r of $('items').children){
+ const inputs=[...r.querySelectorAll('input,select')], [name,q,u,m,l]=inputs;
+ state.rows.push(inputs.map(el=>el.value));
+ const qty=number(q,3,1000000,true),material=number(m),labor=number(l);
+ const ok=Number.isFinite(qty+material+labor)&&!!u.value;
+ valid=valid&&ok;
+ const a=ok?round(qty,material,1000):0,b=ok?round(qty,labor,1000):0;
+ mat+=a;lab+=b;
+ const title=name.value.trim()||'Pozycja '+state.rows.length;
+ r.querySelector('strong').textContent=ok?amount(a+b)+' netto':'Sprawdź dane';
+ lines.push(title+' · '+q.value+' '+u.value);
+ table.push([title,q.value,u.value,dec(material),dec(labor),dec(a),dec(b)])
+ }
+ try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Zapisano na tym urządzeniu.'}catch{$('saved').textContent='Brak zapisu lokalnego. Pobierz CSV.'}
+ const [p,s,v]=['markup','reserve','vat'].map(id=>number($(id),2,id==='vat'?100:1000));
+ valid=valid&&Number.isFinite(p+s+v)&&mat+lab<=2e14;
+ $('csv').disabled=$('preview').disabled=!valid;
+ const paper=$('paper');paper.replaceChildren();
+ if(!valid){$('summary').textContent='Sprawdź kwoty i procenty. Ilość musi być dodatnia (do 3 miejsc), ceny i procenty do 2 miejsc po przecinku.';return}
+ const base=mat+lab,mark=round(base,p,10000),buffer=round(base,s,10000),net=base+mark+buffer,tax=round(net,v,10000),gross=net+tax;
+ const sums=[['Materiały',mat],['Robocizna',lab],['Narzut '+dec(p)+'%',mark],['Rezerwa '+dec(s)+'%',buffer],['Netto',net],['VAT '+dec(v)+'%',tax],['Brutto',gross]];
+ $('summary').replaceChildren();
+ function put(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el)}
+ sums.forEach(([label,c],i)=>{put($('summary'),i===6?'h2':'div',label+' · '+amount(c));table.push([label,dec(c)])});
+ put(paper,'h1','Oferta na wykonanie prac');put(paper,'h2',state.project);put(paper,'small',new Date().toLocaleDateString('pl-PL'));
+ lines.forEach(t=>put(paper,'p',t));sums.slice(-3).forEach(([label,c])=>put(paper,'h2',label+' · '+amount(c)));
+ $('csv').onclick=()=>{
+ const quote=x=>'"'+String(x).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"';
+ const file='\uFEFF'+[['Projekt',state.project],...table].map(row=>row.map(quote).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}));a.download='kosztorys.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+}
+$('editor').oninput=update;$('add').onclick=()=>{append();update();$('items').lastElementChild.querySelector('input').focus()};
+$('preview').onclick=$('edit').onclick=()=>{document.body.classList.toggle('client');scrollTo(0,0)};
+$('print').onclick=()=>window.print();update();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=()=>{e.prompt();$('install').hidden=true}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('network').textContent='✓ Gotowy offline').catch(()=>$('network').textContent='Tryb offline niedostępny')
+</script></html>
