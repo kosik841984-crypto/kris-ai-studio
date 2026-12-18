@@ -157,3 +157,24 @@ ET.indent(root)
 ET.ElementTree(root).write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (out/'sitemap.txt').write_text('\n'.join(urls)+'\n',encoding='utf8')
 print(len(urls),'adresów')
+
+# Osobne raporty pokrycia w Search Console, bez zmiany dotychczasowych URL.
+namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+index = ET.Element("sitemapindex", xmlns=namespace)
+listed = []
+for number, key in enumerate(("narzedzia","poradniki","wyceny","katalog")):
+    subset = urls[:2] if number == 0 else []
+    subset.extend(base + slug + "/" for slug, value in pages.items() if value[0] == number)
+    if not subset:
+        continue
+    part = ET.Element("urlset", xmlns=namespace)
+    for address in subset:
+        ET.SubElement(ET.SubElement(part,"url"),"loc").text = address
+    listed.extend(subset)
+    filename = "mapa-" + key + ".xml"
+    ET.indent(part)
+    ET.ElementTree(part).write(out/filename, encoding="utf-8", xml_declaration=True)
+    ET.SubElement(ET.SubElement(index,"sitemap"),"loc").text = base + filename
+assert sorted(listed) == sorted(urls) and len(set(listed)) == len(urls)
+ET.indent(index)
+ET.ElementTree(index).write(out/"sitemap-index.xml", encoding="utf-8", xml_declaration=True)
