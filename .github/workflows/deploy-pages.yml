@@ -24,6 +24,15 @@ jobs:
       - name: Przygotuj publiczny katalog strony
         run: |
           mkdir -p public/kosztorys-pwa
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          root = ElementTree.parse("sitemap.xml")
+          urls = [node.text for node in root.findall("{*}url/{*}loc")]
+          assert urls and len(set(urls)) == len(urls)
+          assert all(url.startswith("https://kosik841984-crypto.github.io/kris-ai-studio/") for url in urls)
+          Path("public/sitemap.txt").write_text("\n".join(urls) + "\n", encoding="utf-8")
+          PY
           cp index.html sitemap.xml googled4f2b46f15ac5b2a.html public/
           cp kosztorys-pwa/{index.html,manifest.json,sw.js,192.png,512.png} public/kosztorys-pwa/
       - uses: actions/upload-pages-artifact@v3
