@@ -1,0 +1,44 @@
+<p>Przykład dla 50 m². Stawki są umowne. Wpisz własne ceny brutto za metr podłogi dla całego zakresu prac w danym pomieszczeniu. Jeśli masz wycenę ryczałtową, podziel ją przez metraż lub wpisz w kosztach stałych tylko raz.</p>
+<div id="rooms"></div>
+<button class="btn" id="more">+ Dodaj pomieszczenie</button>
+<div class="grid"><label>Koszty stałe (zł)<input inputmode="decimal" id="extra" value="500"></label><label>Rezerwa (%)<input inputmode="decimal" id="reserve" value="10"></label></div>
+<output id="budget" aria-live="polite"></output>
+<button class="btn primary" id="paper">Drukuj / PDF</button>
+<h2>Jak sprawdzić wynik?</h2>
+<p>W salonie o powierzchni 20 m² przy stawkach 120 zł za materiały i 80 zł za pracę metr kwadratowy kosztuje 200 zł. Cały salon to 4 000 zł. Transport i wywóz gruzu dodaj raz dla całego mieszkania. Rezerwę liczymy od sumy razem z tymi kosztami.</p>
+<p>Przy malowaniu użyj powierzchni ścian i sufitu do wyliczenia ilości farby. Do szczegółowego rozliczenia różnych jednostek wybierz <a href="../kosztorys-pwa/">kosztorys budowlany online</a>.</p>
+<script>
+(()=>{
+const id=x=>document.getElementById(x), rooms=id('rooms'), money=c=>(c/100).toLocaleString('pl-PL',{style:'currency',currency:'PLN'});
+function read(field){
+ const v=field.value.trim(), n=Number(v.replace(',','.'));
+ const ok=/^\d{1,7}([.,]\d{1,2})?$/.test(v)&&n<=1000000;
+ field.setAttribute('aria-invalid',String(!ok));
+ return ok?Math.round(n*100):NaN
+}
+function update(){
+ let m=0,l=0,a=0;
+ for(const row of rooms.children){
+ const [area,mat,work]=Array.from(row.querySelectorAll('[inputmode]'),read);
+ const x=Math.round(area*mat/100),y=Math.round(area*work/100);
+ a+=area;m+=x;l+=y;
+ row.querySelector('strong').textContent=Number.isFinite(x+y)?money(x+y):'Sprawdź dane'
+ }
+ const base=m+l+read(id('extra')),rate=read(id('reserve')),buffer=Math.round(base*rate/10000),total=base+buffer;
+ id('paper').disabled=!Number.isSafeInteger(total)||rate>10000;
+ id('budget').textContent=id('paper').disabled?'Sprawdź pola. Wpisz od 0 do 1 000 000, maksymalnie dwa miejsca po przecinku. Rezerwa do 100%.':
+ 'Budżet '+money(total)+' • '+(a/100).toLocaleString('pl-PL')+' m² · Materiały '+money(m)+' · Praca '+money(l)+' · Rezerwa '+money(buffer)
+}
+function add(name,area,mat,work){
+ const row=document.createElement('fieldset');
+ row.innerHTML='<legend>Pomieszczenie</legend><div class="grid">'+['Nazwa','Metraż (m²)','Materiały (zł/m²)','Praca (zł/m²)'].map((t,i)=>'<label>'+t+'<input '+(i?'inputmode="decimal"':'')+'></label>').join('')+'</div><strong></strong> <button class="btn">Usuń</button>';
+ row.querySelectorAll('input').forEach((el,i)=>el.value=[name,area,mat,work][i]);
+ row.querySelector('button').onclick=()=>{row.remove();update()};
+ rooms.append(row);update()
+}
+add('Salon',20,120,80);add('Kuchnia',10,300,200);add('Łazienka',5,600,400);add('Sypialnia',15,120,80);
+id('more').onclick=()=>add('Pokój',0,0,0);
+id('paper').onclick=()=>window.print();
+document.addEventListener('input',update)
+})();
+</script>

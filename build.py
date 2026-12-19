@@ -117,6 +117,7 @@ table{width:100%;font-size:clamp(11px,2.4vw,16px);border-collapse:collapse;table
 td,th{padding:9px 2px;text-align:right;border-bottom:1px solid #b5cfc4}td:first-child,th:first-child{text-align:left;width:30%}
 aside{margin:36px 0}aside a{display:block;border-top:1px solid #d6dfe5;padding:12px 0;color:#076951}
 @media print{nav,aside,button,.btn,footer{display:none!important}body{background:white}}"""
+page(0,'kalkulator-remontu','Kalkulator kosztów remontu mieszkania','Policz budżet pomieszczenie po pomieszczeniu. Porównaj materiały i robociznę, dolicz koszty stałe i rezerwę, a potem zapisz wynik w PDF.',Path('flat.html').read_text(encoding='utf-8-sig'))
 slugs=list(pages)
 
 # Dwie witryny w jednym artefakcie GitHub Pages.
@@ -157,6 +158,7 @@ header{margin-top:5px}header h1{font-size:clamp(34px,4.7vw,62px)}
 header p{font-size:17px}header .btn{margin:4px 5px 4px 0}
 .grid article{padding:24px;position:relative}article h3{margin-bottom:4px;font-size:22px}
 article p{margin-bottom:2px}.jump:after{content:"";position:absolute;inset:0}
+#rooms fieldset{margin:16px 0;border:1px solid #91b6a7;border-radius:16px;min-width:0;break-inside:avoid}#rooms input,#reserve,#extra{width:100%;padding:10px;font-size:16px}input[aria-invalid=true]{outline:2px solid #bd3215}#budget{display:block;background:#103f39;color:white;padding:18px;border-radius:14px;margin:16px 0}main button.btn:not(.primary){color:#103f39;background:#edf6f1}@media print{body:has(#rooms) :is(button,nav,footer){display:none}#budget{color:black;background:white}}
 article:has(.jump):hover{border-color:currentColor}section{scroll-margin:20px}
 @media(min-width:850px){.trio{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:540px){nav a:nth-child(2){order:3}section{margin:32px 0}h2{font-size:26px}}
@@ -191,7 +193,8 @@ for n,(slug,(g,title,desc,content)) in enumerate(pages.items()):
     dest=out/key/slug
     paths[key].append(base+key+'/'+slug+'/')
     blocks[g]+=f'<article><small>{["Oblicz","Przeczytaj","CSV + PDF","Zobacz przykład"][g]} ↗</small><h3><a class="jump" href="./{slug}/">{title}</a></h3><p>{desc}</p></article>'
-    related=[slugs[n%3+3*j] for j in range(3)] if g!=3 else slugs[9:]
+    related=[slugs[n%3+3*j] for j in range(3)] if g!=3 else [s for s in slugs if pages[s][0]==3]
+    if g!=3: related.append("kalkulator-remontu")
     links=''.join(f'<a href="../{s}/">{pages[s][1]} →</a>' for s in related if s!=slug)
     if g!=3:links+='<a href="../kosztorys-pwa/">Przygotuj własną wycenę →</a>'
     if g==2:
@@ -207,7 +210,7 @@ def section(g):
 
 hero='''<main><header><div><small>Dom • remont • wycena</small><h1>Policz, zanim<br><em>zaczniesz remont.</em></h1>
 <p>Sprawdź, ile materiałów kupić i ile zapłacisz za prace. Przygotuj kosztorys na telefonie, również bez internetu.</p>
-<a class="btn primary" href="#g0">Wybierz kalkulator ↓</a><a class="btn" href="#g2" style="color:#103f39">Przykłady wycen</a></div>
+<a class="btn primary" href="./kalkulator-remontu/">Policz remont mieszkania →</a><a class="btn" href="#g2" style="color:#103f39">Przykłady wycen</a></div>
 <svg viewBox="0 0 420 300" aria-hidden="true"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#7cd4ae" opacity=".22"/></pattern></defs>
 <rect width="420" height="300" fill="url(#grid)"/><g transform="translate(56 45)">
 <path d="M0 0H305V203H0Z" fill="#214f46" stroke="#fff6dc" stroke-width="8"/>
@@ -217,7 +220,7 @@ hero='''<main><header><div><small>Dom • remont • wycena</small><h1>Policz, z
 <g fill="#fff6dc" font-family="system-ui" text-anchor="middle" font-size="14"><text x="152" y="-25">5,00 m</text><text x="84" y="65" font-size="24">20 m²</text><text x="246" y="49">7 m²</text></g>
 <g transform="translate(126 205) rotate(-23)"><rect width="212" height="36" rx="4" fill="#fdba58"/><path stroke="#103f39" stroke-width="2" d="M12 0v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18m12-18v10m12-10v10m12-10v10m12-10v18"/></g></g></svg></header>
 <div class="line trust"><a href="#g0">Kalkulatory</a><a href="#g1">Poradniki</a><a href="#g2">Wyceny CSV i PDF</a></div>'''
-write(out/'remontiq',head('remontiq','','RemontIQ – kalkulatory budowlane i kosztorysy remontu','Policz zużycie farby, płytek i paneli. Pobierz przykładowe kosztorysy i przygotuj bezpłatną ofertę PDF.')+nav('remontiq')+hero+''.join(section(g) for g in range(3))+'''</main><footer>© RemontIQ <a href="./kosztorys-pwa/">Kosztorys na telefon ↗</a></footer></body></html>''')
+write(out/'remontiq',head('remontiq','','RemontIQ – darmowy kalkulator remontu i kosztorys budowlany online','Policz zużycie farby, płytek i paneli. Pobierz przykładowe kosztorysy i przygotuj bezpłatną ofertę PDF.')+nav('remontiq')+hero+''.join(section(g) for g in range(3))+'''<section><h2>Darmowa aplikacja dla fachowca</h2><p>Podczas oględzin wpisz ilości i osobne stawki materiałów oraz robocizny. Dla 12 m² płytek po 80 zł i pracy po 100 zł wpisz 12, 80 i 100. Przed narzutami otrzymasz 2 160 zł netto. Zapisz CSV dla siebie, a klientowi wydrukuj ofertę bez cen zakupu.</p><p>Na Androidzie otwórz aplikację w Chrome i wybierz dodanie do ekranu głównego. Przed wyjazdem otwórz ją z internetem i sprawdź w trybie samolotowym. Dane zostają w tej przeglądarce.</p><a class="btn primary" href="./kosztorys-pwa/">Kosztorys budowlany online →</a></section></main><footer>© RemontIQ <a href="./kosztorys-pwa/">Kosztorys na telefon ↗</a></footer></body></html>''')
 
 studio='''<main><header><div><small>Studio cyfrowe • Python i AI</small><h1>Powtarzasz to<br><em>co tydzień?</em></h1>
 <p>Tworzymy skrypty, które porządkują dane i zamieniają arkusze w gotowe raporty. Zobacz, jak może wyglądać Twój proces.</p>
@@ -271,3 +274,13 @@ ET.ElementTree(index).write(out/'sitemap-index.xml',encoding='utf-8',xml_declara
 sitemap(out/'sitemap.xml',urls)
 (out/'sitemap.txt').write_text('\n'.join(urls)+'\n',encoding='utf8')
 print({k:len(v) for k,v in paths.items()})
+
+# Fail the Pages build if the two brand maps overlap or omit canonical pages.
+seen=set()
+for brand, expected in paths.items():
+    doc=ET.parse(out/brand/'sitemap.xml')
+    addresses=[el.text for el in doc.findall('{*}url/{*}loc')]
+    assert addresses==expected and len(set(addresses))==len(addresses)
+    assert all(url.startswith(base+brand+'/') and url not in seen for url in addresses)
+    seen.update(addresses)
+assert seen==set(urls)-{base}
