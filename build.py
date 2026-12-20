@@ -258,9 +258,10 @@ for folder in [out/'kosztorys-pwa',app]:
         (folder/filename).write_text(text,encoding='utf8')
 
 # Zachowaj dawny adres jako wybór projektów.
+(out/'studio.webp').write_bytes(Path('studio.webp').read_bytes())
 write(out,'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RemontIQ, KodoPlot i Twój Refren – wybierz stronę</title><link rel="canonical" href="'''+base+'''"><style>'''+style+theme+'''.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}article{position:relative}article .jump:after{content:"";position:absolute;inset:0}</style></head>
-<body><main><section><small>Kris AI Studio</small><h1>Wybierz stronę</h1><div class="grid">
+<title>RemontIQ, KodoPlot i Twój Refren – wybierz stronę</title><link rel="canonical" href="'''+base+'''"><style>'''+style+theme+'''.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}article{position:relative}article .jump:after{content:"";position:absolute;inset:0}main section{padding:24px 0;margin:0 auto}main .studio{display:block;width:clamp(142px,26vh,250px);height:auto;margin:auto;border-radius:50%;box-shadow:0 10px 30px #102e4826}main h1{text-align:center;margin:20px auto 30px;font-size:clamp(32px,5vw,58px)}@media(max-width:650px){main article{padding:16px}article p{margin:6px 0 0}main .studio{width:152px}main .grid{gap:12px}}</style></head>
+<body><main><section><img class="studio" src="./studio.webp" alt="KRIS AI Studio" width="220" height="220"><h1>Wybierz stronę</h1><div class="grid">
 <article><a class="logo jump" href="./remontiq/"><img src="./remontiq/logo.svg" alt="">RemontIQ</a><p>Kalkulatory budowlane, poradniki i kosztorysy.</p></article>
 <article><a class="logo jump" href="./kodoplot/"><img src="./kodoplot/logo.svg" alt="">KodoPlot</a><p>Automatyzacja, dane i produkty cyfrowe.</p></article>
 <article><a class="logo jump" href="./twoj-refren/"><img src="./twoj-refren/logo.svg" alt="">Twój Refren</a><p>Piosenki na prezent. Posłuchaj utworu „Dopóki jesteś, Mamo”.</p></article></div></section></main></body></html>''')
