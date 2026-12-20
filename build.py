@@ -266,7 +266,7 @@ write(out,'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta na
 <article><a class="logo jump" href="./twoj-refren/"><img src="./twoj-refren/logo.svg" alt="">Twój Refren</a><p>Piosenki na prezent. Posłuchaj utworu „Dopóki jesteś, Mamo”.</p></article></div></section></main></body></html>''')
 music=out/'twoj-refren'
 music.mkdir(exist_ok=True)
-for name in ('index.html','logo.svg','okladka.svg','mamo.mp3','kobiecy.mp3','meski.mp3','duet.mp3'):
+for name in ('index.html','logo.svg','okladka.svg','prezent.svg','mamo.mp3','kobiecy.mp3','meski.mp3','duet.mp3'):
     (music/name).write_bytes((Path('twoj-refren')/name).read_bytes())
 paths['twoj-refren']=[base+'twoj-refren/']
 urls=[base]
