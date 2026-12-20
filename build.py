@@ -264,7 +264,7 @@ write(out,'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta na
 <body><main><section><img class="studio" src="./studio.webp" alt="KRIS AI Studio" width="220" height="220"><h1>Wybierz stronę</h1><div class="grid">
 <article><a class="logo jump" href="./remontiq/"><img src="./remontiq/logo.svg" alt="">RemontIQ</a><p>Kalkulatory budowlane, poradniki i kosztorysy.</p></article>
 <article><a class="logo jump" href="./kodoplot/"><img src="./kodoplot/logo.svg" alt="">KodoPlot</a><p>Automatyzacja, dane i produkty cyfrowe.</p></article>
-<article><a class="logo jump" href="./twoj-refren/"><img src="./twoj-refren/logo.svg" alt="">Twój Refren</a><p>Piosenki na prezent. Posłuchaj utworu „Dopóki jesteś, Mamo”.</p></article></div></section></main></body></html>''')
+<article><a class="logo jump" href="./twoj-refren/"><img src="./twoj-refren/logo.svg" alt="">Twój Refren</a><p>Piosenki na prezent. Posłuchaj utworu „Dopóki jesteś, Mamo”.</p></article></div></section>''' + Path('portfolio.html').read_text('utf-8-sig') + '''</main></body></html>''')
 music=out/'twoj-refren'
 music.mkdir(exist_ok=True)
 for name in ('index.html','logo.svg','okladka.svg','prezent.svg','mamo.mp3','kobiecy.mp3','meski.mp3','duet.mp3'):
