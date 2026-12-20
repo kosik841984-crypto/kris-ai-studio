@@ -257,12 +257,18 @@ for folder in [out/'kosztorys-pwa',app]:
             text=text.replace('href="../">← RemontIQ','href="../remontiq/">← RemontIQ')
         (folder/filename).write_text(text,encoding='utf8')
 
-# Zachowaj dawny adres jako wybór obu projektów.
+# Zachowaj dawny adres jako wybór projektów.
 write(out,'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RemontIQ i KodoPlot – wybierz stronę</title><link rel="canonical" href="'''+base+'''"><style>'''+style+theme+'''</style></head>
+<title>RemontIQ, KodoPlot i Twój Refren – wybierz stronę</title><link rel="canonical" href="'''+base+'''"><style>'''+style+theme+'''.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}article{position:relative}article .jump:after{content:"";position:absolute;inset:0}</style></head>
 <body><main><section><small>Kris AI Studio</small><h1>Wybierz stronę</h1><div class="grid">
 <article><a class="logo jump" href="./remontiq/"><img src="./remontiq/logo.svg" alt="">RemontIQ</a><p>Kalkulatory budowlane, poradniki i kosztorysy.</p></article>
-<article><a class="logo jump" href="./kodoplot/"><img src="./kodoplot/logo.svg" alt="">KodoPlot</a><p>Automatyzacja, dane i produkty cyfrowe.</p></article></div></section></main></body></html>''')
+<article><a class="logo jump" href="./kodoplot/"><img src="./kodoplot/logo.svg" alt="">KodoPlot</a><p>Automatyzacja, dane i produkty cyfrowe.</p></article>
+<article><a class="logo jump" href="./twoj-refren/"><img src="./twoj-refren/logo.svg" alt="">Twój Refren</a><p>Piosenki na prezent. Posłuchaj utworu „Dopóki jesteś, Mamo”.</p></article></div></section></main></body></html>''')
+music=out/'twoj-refren'
+music.mkdir(exist_ok=True)
+for name in ('index.html','logo.svg','okladka.svg','mamo.mp3','kobiecy.mp3','meski.mp3','duet.mp3'):
+    (music/name).write_bytes((Path('twoj-refren')/name).read_bytes())
+paths['twoj-refren']=[base+'twoj-refren/']
 urls=[base]
 index=ET.Element('sitemapindex',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for key,items in paths.items():

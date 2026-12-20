@@ -1,0 +1,38 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twój Refren – piosenki na prezent | Kris AI Studio</title>
+<meta name="description" content="Posłuchaj ballady „Dopóki jesteś, Mamo” oraz trzech wersji „Mamo, to ja”. Piosenki na prezent tworzone z pomocą AI.">
+<link rel="canonical" href="https://kosik841984-crypto.github.io/kris-ai-studio/twoj-refren/"><link rel="icon" href="logo.svg"><meta name="theme-color" content="#fff9f1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f1;color:#361829;font:17px/1.6 system-ui,sans-serif;--red:#a62544}main,header,footer{width:min(90%,1100px);margin:auto}header,footer,.logo,.links,.row,.controls,.track{display:flex;align-items:center;justify-content:space-between;gap:15px}header{height:92px;border-bottom:1px solid #56222c22}a{color:inherit;text-decoration:none}a:hover{color:var(--red)}.logo{font: bold 29px Georgia;letter-spacing:-1.4px;gap:10px}.logo img{width:42px}i,.tag,em{color:var(--red)}.links{font-size:15px;gap:32px}.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}.tag{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}h1,h2{font:normal clamp(48px,6.2vw,84px)/1.02 Georgia;letter-spacing:-.05em;margin:19px 0}h2{font-size:clamp(35px,4vw,50px)}p{color:#755461;max-width:470px}button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0}button:hover{filter:brightness(.85)}.cta,.play{border-radius:50px;background:var(--red);color:white;padding:15px 25px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:12px}.cta{margin:12px 0 22px}.art{position:relative;isolation:isolate;padding:0 0 0 4%}.disc{position:absolute;width:67%;aspect-ratio:1;right:0;top:3%;background:radial-gradient(circle,#fff6e8 1%,#bf4c58 1% 17%,transparent 17%),repeating-radial-gradient(circle,transparent 0 2px,#ffffff15 3px),conic-gradient(#130f16,#483541,#130f16,#19161b,#64535b,#151016,#130f16);border-radius:100%;box-shadow:0 14px 29px #48163238;z-index:-1}.cover{width:72%;display:block;transform:rotate(-6deg);border-radius:5px;box-shadow:0 20px 36px #571e3038}.player{position:relative;background:#fffefa;border:1px solid #ebdbd2;padding:19px 22px;box-shadow:0 12px 40px #6020201a;border-radius:20px;margin:-4% 1% 0 2%}.play{width:52px;height:52px;padding:0;flex:none}.grow{flex:1}small{font-size:14px;color:#79585b;display:block}.player b{display:block;line-height:1.28}.player small{font-size:13px}input{width:100%;accent-color:var(--red);cursor:pointer;margin:12px 0 0}.controls{gap:20px}.controls button{padding:5px}.track{padding:20px 8px;border-top:1px solid #decac3;width:100%;text-align:left}.track[aria-current=true]{color:var(--red)}.track .icon{border-radius:50%;border:1px solid #deb9aa;display:grid;place-items:center;width:42px;height:42px;font-size:13px}.track[aria-current=true] .icon{background:#f9e3dd;border-color:transparent}.track time{font:14px monospace}.track:hover{background:#f9efe6}.list{padding:46px 0;border-top:1px solid #decac3;display:grid;grid-template-columns:2fr 3fr;gap:5%}.list p{max-width:350px}.quote{background:#f7e8da;padding:40px 5%;border-radius:20px;text-align:center;font:italic clamp(24px,3vw,34px)/1.45 Georgia}.quote small{margin-top:20px;font:14px system-ui}footer{margin:46px auto;font-size:14px;flex-wrap:wrap}
+@media(max-width:850px){.hero,.list{grid-template-columns:1fr;gap:30px}.hero{padding:40px 0}.art{max-width:510px;margin:6px auto}.list{padding:30px 0;gap:8px}.list p{max-width:none}.links a:first-child{display:none}.links{font-size:13px}.logo{font-size:21px;gap:7px}.logo img{width:34px}header{height:72px}.player{margin-left:-3%;padding:14px}.row,.controls{gap:9px}.track{padding:16px 0;gap:10px;font-size:15px}.cta{margin:6px 0 14px}.tag{font-size:11px}.track small{font-size:13px}}
+</style></head>
+<body><header><a class="logo" href="./"><img src="logo.svg" alt=""><span>Twój <i>Refren</i></span></a><div class="links"><a href="#utwory">Utwory</a><a href="../">← Kris AI Studio</a></div></header>
+<main><section class="hero"><div><span class="tag">✦ &nbsp; Piosenki na prezent</span><h1>Dopóki jesteś,<br><em>Mamo</em></h1><p>Na kuchennej futrynie mama zaznaczała, jak rósł jej syn. Po latach do tej samej ściany podchodzi jego córka.</p><button class="cta" id="mainPlay">▶ &nbsp; Posłuchaj ballady</button><small>2:41 &nbsp; · &nbsp; Wokal męski &nbsp; · &nbsp; Gitara i fortepian</small></div>
+<div class="art"><div class="disc"></div><img class="cover" src="okladka.svg" alt="Okładka albumu z mamą trzymającą dziecko za rękę">
+<div class="player"><div class="row"><button id="play" class="play" aria-label="Odtwórz lub wstrzymaj">▶</button><div class="grow" aria-live="polite"><b id="name">Dopóki jesteś, Mamo</b><small id="desc">Ballada · wokal męski</small></div><div class="controls"><button id="prev" aria-label="Poprzedni utwór">❮</button><button id="next" aria-label="Następny utwór">❯</button></div></div>
+<audio src="mamo.mp3" preload="metadata"></audio><input type="range" min="0" max="1000" value="0" aria-label="Przewiń utwór"><div class="row"><small id="now">0:00</small><small id="end">2:41</small></div><small id="error" role="status"></small></div></div></section>
+<section class="list" id="utwory"><div><span class="tag">Biblioteka nagrań</span><h2>Wybierz głos</h2><p>Posłuchaj całej ballady albo porównaj trzy interpretacje krótkiej piosenki „Mamo, to ja”. Muzyka i głosy powstały z pomocą AI.</p></div><div id="tracks"></div></section>
+<div class="quote">„Niech stygnie kawa, niech pada deszcz,<br> dziś mi się nie śpieszy, wiesz?”<small>Dopóki jesteś, Mamo</small></div></main>
+<footer><span>Twój Refren · Kris AI Studio</span><a href="../">Wszystkie projekty ↗</a></footer>
+<script>
+const list=[['mamo','Dopóki jesteś, Mamo','Ballada · wokal męski','2:41'],['kobiecy','Mamo, to ja','Wokal kobiecy · fragment','1:00'],['meski','Mamo, to ja','Wokal męski · fragment','0:30'],['duet','Mamo, to ja','Duet · fragment','0:30']]
+const $=q=>document.querySelector(q),a=$('audio'),seek=$('input')
+let i=0
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function update(){
+ $('#play').textContent=a.paused?'▶':'Ⅱ'
+ $('#mainPlay').textContent=i===0&&!a.paused?'Ⅱ  Wstrzymaj balladę':'▶  Posłuchaj ballady'
+ document.querySelectorAll('.track').forEach((el,k)=>{el.setAttribute('aria-current',k===i);el.firstChild.textContent=k===i&&!a.paused?'Ⅱ':'▶'})
+}
+function choose(n){
+ $('#error').textContent=''
+ if(n===i&&!a.paused){a.pause();return}
+ if(n!==i){i=n;a.src=list[i][0]+'.mp3';$('#name').textContent=list[i][1];$('#desc').textContent=list[i][2];$('#end').textContent=list[i][3];seek.value=0;$('#now').textContent='0:00'}
+ a.play().catch(e=>{if(e.name!=='AbortError')$('#error').textContent='Nie można odtworzyć. Spróbuj ponownie.'})
+}
+list.forEach(([file,title,desc,dur],k)=>{let b=document.createElement('button');b.className='track';b.innerHTML='<span class="icon" aria-hidden="true">▶</span><span class="grow"><b>'+title+'</b><small>'+desc+'</small></span><time>'+dur+'</time>';b.onclick=()=>choose(k);$('#tracks').append(b)})
+a.onpause=a.onplay=a.onended=update
+a.onloadedmetadata=()=>$('#end').textContent=fmt(a.duration)
+a.ontimeupdate=()=>{$('#now').textContent=fmt(a.currentTime);seek.value=a.currentTime/a.duration*1000||0}
+seek.oninput=()=>{if(a.duration)a.currentTime=a.duration*seek.value/1000}
+$('#mainPlay').onclick=()=>choose(0);$('#play').onclick=()=>choose(i);$('#prev').onclick=()=>choose((i+3)%4);$('#next').onclick=()=>choose((i+1)%4);update()
+</script></body></html>
