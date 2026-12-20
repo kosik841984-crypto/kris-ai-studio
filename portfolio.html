@@ -19,6 +19,9 @@
 #oferta :focus-visible{outline:3px solid #ffbc70;outline-offset:3px}
 #oferta .www{border-left:4px solid #7ae8d2;background:#193858;padding:22px;border-radius:14px;margin:22px 0}
 #oferta .www h3{margin:0;color:white;font-size:clamp(24px,3vw,34px);line-height:1.15}
+#oferta #kontakt{border-top:1px solid #45617c;padding-top:20px;margin-top:12px}
+#oferta #adres{padding:6px 0;color:#7ae8d2;overflow-wrap:anywhere;max-width:100%}
+#oferta #mailDraft{background:white;color:#102441;border-radius:12px;text-decoration:none;margin:6px 8px 6px 0}
 </style>
 <small>KRIS AI STUDIO</small>
 <h2 id="headline">Twój pomysł. Nasza realizacja.</h2>
@@ -30,15 +33,16 @@
 <div><b>Kalkulatory i wyceny</b><p>Przeliczanie materiałów i robocizny według Twojego cennika oraz szkice ofert dla klientów.</p></div>
 <div><b>Grafika, film i muzyka</b><p>Logo, grafiki do mediów społecznościowych, montaż wideo, napisy i piosenki na prezent.</p></div>
 </div>
-<button id="openBrief" aria-expanded="false" aria-controls="brief">Opisz swój pomysł ↓</button><a href="https://useme.com/pl/roles/contractor/kris-ai-studio,740108/" target="_blank" rel="noopener noreferrer">Profil na Useme ↗</a>
+<div id="kontakt"><small>KONTAKT</small><p>Masz pytanie? Napisz do nas lub przygotuj zapytanie o wycenę.<br><a id="adres" href="mailto:kontakt.krisaistudio@gmail.com">kontakt.krisaistudio@gmail.com</a></p></div>
+<button id="openBrief"  aria-expanded="false" aria-controls="brief">Opisz swój pomysł ↓</button><a href="https://useme.com/pl/roles/contractor/kris-ai-studio,740108/" target="_blank" rel="noopener noreferrer">Profil na Useme ↗</a>
 <form id="brief" hidden>
-<p>Przygotuj wiadomość, skopiuj ją i wklej na Useme. Ten formularz niczego nie wysyła. Nie wpisuj haseł ani danych osobowych.</p>
+<p>Otwórz gotowy opis w swojej aplikacji pocztowej lub skopiuj go do wiadomości na Useme. Ten formularz niczego nie wysyła. Nie wpisuj haseł ani danych osobowych.</p>
 <label>Rodzaj projektu<select id="kind"><option>Potrzebuję porady</option><option>Tworzenie stron WWW</option><option>Aplikacja internetowa</option><option>Automatyzacja lub dane</option><option>Kalkulator lub wycena</option><option>Grafika, film lub muzyka</option><option>Inny projekt</option></select></label>
 <label>Co chcesz osiągnąć?<textarea rows="4" id="idea" required maxlength="2500" placeholder="Np. chcę wyceniać remont na telefonie i zapisywać ofertę w PDF."></textarea></label>
 <div class="cols"><label>Budżet (opcjonalnie)<input id="budget" maxlength="70" placeholder="Do ustalenia"></label><label>Termin (opcjonalnie)<input id="deadline" maxlength="70" placeholder="Do ustalenia"></label></div>
 <button type="submit">Przygotuj wiadomość</button>
 <div id="draft" hidden><label>Treść do wysłania<textarea readonly rows="8" id="message"></textarea></label>
-<button type="button" id="copyBrief">Kopiuj opis</button><a href="https://useme.com/pl/roles/contractor/kris-ai-studio,740108/" target="_blank" rel="noopener noreferrer">Otwórz Useme ↗</a><p role="status" id="notice"></p></div>
+<a id="mailDraft">Otwórz w poczcie ↗</a><button type="button" id="copyBrief" >Kopiuj opis</button><a href="https://useme.com/pl/roles/contractor/kris-ai-studio,740108/" target="_blank" rel="noopener noreferrer">Otwórz Useme ↗</a><p role="status" id="notice"></p></div>
 </form>
 <script>
 (()=>{
@@ -50,10 +54,15 @@ form.onsubmit=e=>{
 e.preventDefault()
 const idea=q('idea').value.trim()
 if(!idea){q('idea').setCustomValidity('Opisz swój pomysł.');q('idea').reportValidity();return}
-msg.value=['Dzień dobry, proszę o wstępną wycenę projektu.',q('kind').value,idea,'Budżet – '+(q('budget').value.trim()||'do ustalenia'),'Termin – '+(q('deadline').value.trim()||'do ustalenia'),'Proszę o odpowiedź przez Useme.'].join('\n\n')
+msg.value=['Dzień dobry, proszę o wstępną wycenę projektu.',q('kind').value,idea,'Budżet – '+(q('budget').value.trim()||'do ustalenia'),'Termin – '+(q('deadline').value.trim()||'do ustalenia'),'Dziękuję i czekam na odpowiedź.'].join('\n\n')
+const mail=q('mailDraft')
+const url=q('adres').href+'?subject='+encodeURIComponent('Zapytanie o wycenę – '+q('kind').value)+'&body='+encodeURIComponent(msg.value)
+mail.hidden=url.length>1900
+if(mail.hidden){mail.removeAttribute('href');q('notice').textContent='Długi opis skopiuj do wiadomości na '+q('adres').textContent+' lub na Useme.'}
+else{mail.href=url;q('notice').textContent='Sprawdź wiadomość i wyślij ją w aplikacji pocztowej. Jeśli się nie otworzy, skopiuj opis.'}
 draft.hidden=false;draft.scrollIntoView({block:'nearest'})
 }
-q('copyBrief').onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);q('notice').textContent='Skopiowano. Otwórz profil na Useme, wklej opis i wyślij wiadomość.'}catch{msg.focus();msg.select();q('notice').textContent='Skopiuj zaznaczony tekst ręcznie i wklej go na Useme.'}}
+q('copyBrief').onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);q('notice').textContent='Skopiowano. Wklej opis do e-maila lub wiadomości na Useme.'}catch{msg.focus();msg.select();q('notice').textContent='Skopiuj zaznaczony tekst ręcznie i wklej go do wiadomości.'}}
 })()
 </script>
 </section>
