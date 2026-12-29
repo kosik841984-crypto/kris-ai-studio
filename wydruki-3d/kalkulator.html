@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalkulator wydruku 3D | KRIS AI Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#152b3c;font:16px/1.5 system-ui,sans-serif}header,footer{background:#122538;color:white;padding:18px 5%}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}main{max-width:900px;margin:32px auto;padding:0 18px}h1{line-height:1.15;font-size:clamp(30px,5vw,48px)}.panel{background:white;border:1px solid #d5e0e5;border-radius:18px;padding:22px;margin:18px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{display:grid;gap:5px;font-weight:600}input,button{font:inherit;border:1px solid #a9bdc6;border-radius:8px;padding:10px;width:100%}button{width:auto;background:#12675f;color:white;cursor:pointer}output{font-size:clamp(30px,5vw,48px);font-weight:750;color:#12675f}dl{display:grid;grid-template-columns:1fr auto;gap:8px}dd{margin:0;font-variant-numeric:tabular-nums}.muted{color:#465e6c;font-size:14px}
+</style></head><body><header><strong>KRIS AI Studio</strong><a href="./">← Katalog wydruków</a></header>
+<main><h1>Kalkulator kosztu wydruku 3D</h1><p>Szacuj koszt pojedynczego wydruku na podstawie danych ze slicera. Obliczenia odbywają się w przeglądarce.</p>
+<form id="calc" class="panel"><div class="fields">
+<label>Filament z podporami (g)<input name="grams" type="number" min="0" step="any" value="100" required></label>
+<label>Cena filamentu (zł/kg)<input name="filament" type="number" min="0" step="any" value="80" required></label>
+<label>Czas druku (h)<input name="hours" type="number" min="0" step="any" value="4" required></label>
+<label>Średni pobór mocy (W)<input name="watts" type="number" min="0" step="any" value="150" required></label>
+<label>Energia (zł/kWh)<input name="energy" type="number" min="0" step="any" value="1" required></label>
+<label>Zużycie drukarki (zł/h)<input name="machine" type="number" min="0" step="any" value="1" required></label>
+<label>Praca ręczna (min)<input name="minutes" type="number" min="0" step="any" value="15" required></label>
+<label>Stawka pracy (zł/h)<input name="labor" type="number" min="0" step="any" value="40" required></label>
+<label>Pakowanie i inne koszty (zł)<input name="packing" type="number" min="0" step="any" value="3" required></label>
+<label>Prowizja od sprzedaży (%)<input name="fee" type="number" min="0" max="99" step="any" value="10" required></label>
+<label>Docelowa marża od ceny (%)<input name="margin" type="number" min="0" max="99" step="any" value="30" required></label>
+</div><p><button type="reset">Przywróć przykładowe dane</button></p></form>
+<section class="panel" aria-live="polite"><h2>Proponowana cena</h2><output id="price">—</output><dl id="breakdown"></dl><p id="warning" class="muted"></p></section>
+<p class="muted">Wartości początkowe są przykładowe. Uwzględnij odpady, nieudane wydruki, podatki i rzeczywiste opłaty platformy. Kalkulator nie wylicza podatków ani kosztów wysyłki, jeśli nie wpiszesz ich w inne koszty.</p></main><footer>KRIS AI Studio · <a href="./">Wydruki 3D</a></footer>
+<script>
+const form=document.querySelector('#calc'),price=document.querySelector('#price'),details=document.querySelector('#breakdown'),warning=document.querySelector('#warning');
+const money=n=>n.toLocaleString('pl-PL',{style:'currency',currency:'PLN'});
+function calculate(){details.replaceChildren();if(!form.checkValidity()){price.textContent='—';warning.textContent='Uzupełnij poprawnie wszystkie pola.';return;}const v=Object.fromEntries([...new FormData(form)].map(([k,x])=>[k,Number(x)]));const costs=[['Filament',v.grams*v.filament/1000],['Energia',v.hours*v.watts/1000*v.energy],['Zużycie drukarki',v.hours*v.machine],['Praca',v.minutes*v.labor/60],['Pakowanie i inne',v.packing]];const total=costs.reduce((s,x)=>s+x[1],0),factor=1-(v.fee+v.margin)/100;if(factor<=0){price.textContent='—';warning.textContent='Suma prowizji i marży musi być mniejsza niż 100%.';return;}const p=total/factor;price.textContent=money(p);warning.textContent='Cena uwzględnia wpisaną prowizję i marżę od ceny sprzedaży.';for(const [label,n] of [...costs,['Koszt łącznie',total],['Prowizja',p*v.fee/100],['Marża kwotowa',p*v.margin/100]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=money(n);details.append(dt,dd);}}
+form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));form.addEventListener('submit',e=>e.preventDefault());calculate();
+</script></body></html>
