@@ -1,0 +1,22 @@
+KRIS AI Studio — katalog wydruków 3D
+Modele: vinish.dev, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Zmiany: konwersja GLB do STL i wizualizacje w Blenderze. Geometria nie była celowo zmieniana.
+Źródła i kredyty poszczególnych modeli:
+Kubek na długopisy „Plaster miodu” (honeycomb-pen-holder): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/honeycomb-pen-holder.glb | CC BY 4.0 | konwersja STL, render
+Organizer biurkowy piętrowy (tiered-desk-organizer): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/tiered-desk-organizer.glb | CC BY 4.0 | konwersja STL, render
+Pojemnik na karteczki (sticky-note-holder): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/sticky-note-holder.glb | CC BY 4.0 | konwersja STL, render
+Wizytownik (business-card-holder): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/business-card-holder.glb | CC BY 4.0 | konwersja STL, render
+Tacka z przegrodami (drawer-divider-tray): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/drawer-divider-tray.glb | CC BY 4.0 | konwersja STL, render
+Stojak na słuchawki (headphone-stand): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/headphone-stand.glb | CC BY 4.0 | konwersja STL, render
+Segregator dokumentów (letter-sorter): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/letter-sorter.glb | CC BY 4.0 | konwersja STL, render
+Organizer USB i kart SD (usb-and-sd-card-holder): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/usb-and-sd-card-holder.glb | CC BY 4.0 | konwersja STL, render
+Prowadnica przewodów (cable-organizer): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/cable-organizer.glb | CC BY 4.0 | konwersja STL, render
+Tacka na spinacze (paper-clip-dish): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/paper-clip-dish.glb | CC BY 4.0 | konwersja STL, render
+Pojemnik piętrowy (stacking-bin): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/stacking-bin.glb | CC BY 4.0 | konwersja STL, render
+Organizer narzędzi biurkowych (desk-tool-caddy): vinish.dev | https://vinish.dev/free-3d-models/desk-organizers | https://vinish-models.pages.dev/desk-organizers/desk-tool-caddy.glb | CC BY 4.0 | konwersja STL, render
+Klip do krawędzi biurka (desk-edge-cable-clip): vinish.dev | https://vinish.dev/free-3d-models/cable-clips-and-holders | https://vinish-models.pages.dev/cable-clips-and-holders/desk-edge-cable-clip.glb | CC BY 4.0 | konwersja STL, render
+Pudełko z pokrywką na zawiasie (hinged-lid-box): vinish.dev | https://vinish.dev/free-3d-models/printable-boxes | https://vinish-models.pages.dev/printable-boxes/hinged-lid-box.glb | CC BY 4.0 | konwersja STL, render
+Pudełko z pokrywką wsuwaną (sliding-lid-box): vinish.dev | https://vinish.dev/free-3d-models/printable-boxes | https://vinish-models.pages.dev/printable-boxes/sliding-lid-box.glb | CC BY 4.0 | konwersja STL, render
+Pojemnik magazynowy (stackable-storage-bin): vinish.dev | https://vinish.dev/free-3d-models/printable-boxes | https://vinish-models.pages.dev/printable-boxes/stackable-storage-bin.glb | CC BY 4.0 | konwersja STL, render
+Pudełko na drobne części (divided-parts-box): vinish.dev | https://vinish.dev/free-3d-models/printable-boxes | https://vinish-models.pages.dev/printable-boxes/divided-parts-box.glb | CC BY 4.0 | konwersja STL, render
+Koszyk warsztatowy (printable-tool-tote): vinish.dev | https://vinish.dev/free-3d-models/printable-boxes | https://vinish-models.pages.dev/printable-boxes/printable-tool-tote.glb | CC BY 4.0 | konwersja STL, render
